@@ -994,11 +994,11 @@
           Personal Invitation Builder
         </h2>
         <p class="text-xs sm:text-sm text-ink/70 mt-1">
-          Choose the guest name, total invited count, and exact ceremonies to generate a private link and WhatsApp message.
+          Set a default guest count or customize the guest count individually for each ceremony.
         </p>
       </div>
 
-      <!-- Guest Name & Total Count Row -->
+      <!-- Guest Name & Default Count Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div>
           <label for="builderGuestName" class="block text-[11px] uppercase tracking-[0.2em] text-ink/65 font-semibold mb-1.5">
@@ -1007,14 +1007,14 @@
           <input
             id="builderGuestName"
             type="text"
-            placeholder="e.g., Guest Name"
+            placeholder="e.g., Hamza"
             class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/45 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-maroon/40 focus:border-maroon"
           />
         </div>
 
         <div>
           <label for="builderGuestCount" class="block text-[11px] uppercase tracking-[0.2em] text-ink/65 font-semibold mb-1.5">
-            Total Persons Invited
+            Default Guests (Apply to All)
           </label>
           <select
             id="builderGuestCount"
@@ -1030,7 +1030,7 @@
         </div>
       </div>
 
-      <!-- Quick Picks -->
+      <!-- Quick Picks (Reception Only Removed) -->
       <div class="mb-6">
         <p class="text-[11px] uppercase tracking-[0.22em] text-ink/65 font-semibold mb-2.5">
           Quick Picks
@@ -1045,50 +1045,94 @@
           <button type="button" data-preset="wedding_reception" class="quick-pick-btn px-4 py-2 rounded-full border border-maroon/70 text-maroon text-xs sm:text-sm font-semibold hover:bg-maroon/10 transition-colors">
             Wedding + Reception
           </button>
-          <button type="button" data-preset="reception_only" class="quick-pick-btn px-4 py-2 rounded-full border border-maroon/70 text-maroon text-xs sm:text-sm font-semibold hover:bg-maroon/10 transition-colors">
-            Reception only
-          </button>
         </div>
       </div>
 
-      <!-- Individual Event Checkboxes -->
+      <!-- Individual Event Checkboxes with Per-Event Guest Count -->
       <div class="mb-6">
         <p class="text-[11px] uppercase tracking-[0.22em] text-ink/65 font-semibold mb-2.5">
-          Select Events Individually
+          Select Events &amp; Guests Per Event
         </p>
         <div id="builderEventCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="pallu" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Pallu <span class="text-xs text-ink/60">(23 Jan, 2:00 PM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="mosariya" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Mosariya <span class="text-xs text-ink/60">(23 Jan, 8:00 PM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="katha" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Katha <span class="text-xs text-ink/60">(21 Feb, 4:00 PM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="mehndi" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Mehndi <span class="text-xs text-ink/60">(23 Feb, 10:00 AM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="haldi" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Haldi <span class="text-xs text-ink/60">(25 Feb, 9:00 AM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="gruhshanti" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Gruhshanti <span class="text-xs text-ink/60">(25 Feb, 10:30 AM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="wedding" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Wedding / Hast Melap <span class="text-xs text-ink/60">(25 Feb, 8:00 PM)</span></span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream/65 border border-gold/35 cursor-pointer hover:border-maroon/50 transition-colors">
-            <input type="checkbox" value="reception" checked class="builder-event-cb w-4 h-4 accent-[#6E1423]" />
-            <span class="text-sm font-medium text-ink">Reception <span class="text-xs text-ink/60">(27 Feb, 8:00 PM)</span></span>
-          </label>
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="pallu" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Pallu</span>
+            </label>
+            <select data-event-count="pallu" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="mosariya" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Mosariya</span>
+            </label>
+            <select data-event-count="mosariya" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="katha" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Katha</span>
+            </label>
+            <select data-event-count="katha" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="mehndi" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Mehndi</span>
+            </label>
+            <select data-event-count="mehndi" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="haldi" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Haldi</span>
+            </label>
+            <select data-event-count="haldi" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="gruhshanti" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Gruhshanti</span>
+            </label>
+            <select data-event-count="gruhshanti" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="wedding" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Wedding</span>
+            </label>
+            <select data-event-count="wedding" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/65 border border-gold/35">
+            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" value="reception" checked class="builder-event-cb w-4 h-4 accent-[#6E1423] shrink-0" />
+              <span class="text-xs sm:text-sm font-medium text-ink truncate">Reception</span>
+            </label>
+            <select data-event-count="reception" class="builder-event-count px-2 py-1 rounded-lg bg-white border border-gold/45 text-xs text-ink focus:outline-none focus:border-maroon">
+              <option value="1">1 Person</option><option value="2" selected>2 Persons</option><option value="3">3 Persons</option><option value="4">4 Persons</option><option value="5">5 Persons</option><option value="family">Family</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -1315,7 +1359,6 @@
         all: [...ALL_EVENT_IDS],
         gruhshanti_wedding: ['gruhshanti', 'wedding'],
         wedding_reception: ['wedding', 'reception'],
-        reception_only: ['reception'],
       };
 
       /* --------------------------------------------------------------------- */
@@ -1494,12 +1537,17 @@
 
       let activeInviteState = null;
 
+      function formatShortCount(countVal) {
+        if (countVal === 'family') return 'Family';
+        const num = parseInt(countVal, 10);
+        if (num === 1) return '1 Person';
+        if (num >= 2 && num <= 5) return `${num} Persons`;
+        return '2 Persons';
+      }
+
       function formatGuestCountLabel(countVal) {
         if (countVal === 'family') return 'With Family';
-        const num = parseInt(countVal, 10);
-        if (num === 1) return 'Total Guests: 1 Person';
-        if (num >= 2 && num <= 5) return `Total Guests: ${num} Persons`;
-        return 'Total Guests: 2 Persons';
+        return `Total Guests: ${formatShortCount(countVal)}`;
       }
 
       function formatGuestHeading(guestName, countVal) {
@@ -1518,24 +1566,35 @@
       }
 
       function applyPersonalizedInvite(config, isHostPreview) {
-        const validEvents = (config.events || []).filter((id) => Boolean(EVENTS_CATALOG[id]));
-        const selectedEvents = validEvents.length > 0 ? validEvents : [...ALL_EVENT_IDS];
+        const rawMap = config.eventCounts || {};
+        const selectedEvents = Object.keys(rawMap).filter((id) => Boolean(EVENTS_CATALOG[id]));
+        const finalEvents = selectedEvents.length > 0 ? selectedEvents : [...ALL_EVENT_IDS];
+        const finalCountMap = {};
+        finalEvents.forEach((id) => {
+          finalCountMap[id] = rawMap[id] || config.count || '2';
+        });
+
         const guestName = (config.guest || '').trim();
-        const countVal = config.count || '2';
+        const uniqueCounts = [...new Set(Object.values(finalCountMap))];
+        const hasMixedCounts = uniqueCounts.length > 1;
+        const uniformCount = uniqueCounts[0] || '2';
 
         activeInviteState = {
           guest: guestName,
-          count: countVal,
-          events: selectedEvents,
+          eventCounts: finalCountMap,
         };
 
-        // 1. Show Personal Royal Ticket Pass
-        const primaryEvent = pickPrimaryTicketEvent(selectedEvents);
+        // 1. Update Personal Royal Ticket Pass
+        const primaryEvent = pickPrimaryTicketEvent(finalEvents);
         ticketDayNum.textContent = primaryEvent.dayNum;
         ticketMonth.textContent = primaryEvent.month;
         ticketWeekday.textContent = primaryEvent.weekday;
-        ticketGuestHeading.textContent = formatGuestHeading(guestName, countVal);
-        ticketTotalCount.textContent = formatGuestCountLabel(countVal);
+        ticketGuestHeading.textContent = hasMixedCounts
+          ? `Admit: ${guestName || 'Dear Guest'}`
+          : formatGuestHeading(guestName, uniformCount);
+        ticketTotalCount.textContent = hasMixedCounts
+          ? 'Guest count varies by ceremony (see below)'
+          : formatGuestCountLabel(uniformCount);
         ticketTime.textContent = primaryEvent.time;
         ticketEventLabel.textContent = `${primaryEvent.name} Venue`;
         ticketVenue.textContent = primaryEvent.venue;
@@ -1544,25 +1603,38 @@
 
         // 2. Hero Welcome Badge & Button Text
         if (guestName) {
-          heroGuestBadgeText.textContent =
-            countVal === 'family'
-              ? `Warmly inviting ${guestName} & Family`
-              : `Warmly inviting ${guestName} (${formatGuestCountLabel(countVal)})`;
+          heroGuestBadgeText.textContent = hasMixedCounts
+            ? `Warmly inviting ${guestName}`
+            : uniformCount === 'family'
+            ? `Warmly inviting ${guestName} & Family`
+            : `Warmly inviting ${guestName} (${formatGuestCountLabel(uniformCount)})`;
           heroGuestBadge.classList.remove('hidden');
         } else {
           heroGuestBadge.classList.add('hidden');
         }
 
-        const count = selectedEvents.length;
+        const count = finalEvents.length;
         heroEventsBtnText.textContent =
           count === 1 ? 'View Your Ceremony' : `View Your ${count} Ceremonies`;
 
-        // 3. Filter Event Cards
+        // 3. Filter Event Cards & Show Per-Event Guest Count Pill
         eventCards.forEach((card) => {
           const eventId = card.getAttribute('data-event-id');
-          if (selectedEvents.includes(eventId)) {
+          const existingBadge = card.querySelector('.event-guest-badge');
+          if (existingBadge) existingBadge.remove();
+
+          if (finalEvents.includes(eventId)) {
             card.classList.remove('hidden');
             card.classList.add('visible');
+
+            const headerRow = card.querySelector('.flex.items-start.justify-between');
+            if (headerRow) {
+              const badge = document.createElement('span');
+              badge.className =
+                'event-guest-badge inline-flex items-center px-3 py-1 rounded-full bg-blush/90 border border-gold/45 text-maroon text-[11px] font-semibold tracking-wide';
+              badge.textContent = `Invited: ${formatShortCount(finalCountMap[eventId])}`;
+              headerRow.appendChild(badge);
+            }
           } else {
             card.classList.add('hidden');
           }
@@ -1593,7 +1665,11 @@
         eventsSectionTitle.textContent = 'Wedding Celebrations';
         eventsSectionSubtitle.textContent =
           'Eight sacred and joyful gatherings filled with prayers, music, Gujarati traditions, and togetherness.';
-        eventCards.forEach((card) => card.classList.remove('hidden'));
+        eventCards.forEach((card) => {
+          card.classList.remove('hidden');
+          const existingBadge = card.querySelector('.event-guest-badge');
+          if (existingBadge) existingBadge.remove();
+        });
         if (openInviteBuilderBtn) openInviteBuilderBtn.classList.remove('hidden');
       }
 
@@ -1610,17 +1686,23 @@
       const builderPreviewBtn = document.getElementById('builderPreviewBtn');
       const quickPickBtns = document.querySelectorAll('.quick-pick-btn');
       const builderEventCheckboxes = document.querySelectorAll('.builder-event-cb');
+      const builderEventCountSelects = document.querySelectorAll('.builder-event-count');
       const reopenBuilderBtn = document.getElementById('reopenBuilderBtn');
       const exitPreviewBtn = document.getElementById('exitPreviewBtn');
 
-      function getSelectedBuilderEvents() {
-        return Array.from(builderEventCheckboxes)
-          .filter((cb) => cb.checked)
-          .map((cb) => cb.value);
+      function getSelectedBuilderEventCounts() {
+        const map = {};
+        builderEventCheckboxes.forEach((cb) => {
+          if (cb.checked) {
+            const sel = document.querySelector(`.builder-event-count[data-event-count="${cb.value}"]`);
+            map[cb.value] = sel ? sel.value : builderGuestCount.value;
+          }
+        });
+        return map;
       }
 
       function syncQuickPickHighlights() {
-        const selected = getSelectedBuilderEvents();
+        const selected = Object.keys(getSelectedBuilderEventCounts());
         quickPickBtns.forEach((btn) => {
           const presetKey = btn.getAttribute('data-preset');
           const presetEvents = QUICK_PRESETS[presetKey] || [];
@@ -1631,17 +1713,22 @@
         });
       }
 
-      function buildWhatsAppMessage(guest, countVal, selectedIds, inviteUrl) {
+      function buildWhatsAppMessage(guest, countMap, inviteUrl) {
+        const selectedIds = Object.keys(countMap);
+        const uniqueCounts = [...new Set(Object.values(countMap))];
+        const hasMixedCounts = uniqueCounts.length > 1;
         const greeting = guest ? `Dear *${guest}*,` : `Dear Family & Friends,`;
-        const inviteLine =
-          countVal === 'family'
-            ? `Total Invited: *Family*`
-            : `Total Invited: *${countVal === '1' ? '1 Person' : countVal + ' Persons'}*`;
+
+        const inviteLine = hasMixedCounts
+          ? `Invited Guests: *As listed per ceremony below*`
+          : `Total Invited: *${formatShortCount(uniqueCounts[0] || '2')}*`;
 
         const eventLines = selectedIds
           .map((id) => {
             const ev = EVENTS_CATALOG[id];
-            return ev ? `- *${ev.name}* — ${ev.dateText} at ${ev.time}` : '';
+            if (!ev) return '';
+            const countSuffix = hasMixedCounts ? ` (*${formatShortCount(countMap[id])}*)` : '';
+            return `- *${ev.name}* — ${ev.dateText} at ${ev.time}${countSuffix}`;
           })
           .filter(Boolean)
           .join('\n');
@@ -1663,22 +1750,31 @@
         const baseUrl = window.location.href.split('?')[0].split('#')[0];
         const params = new URLSearchParams();
         const guest = builderGuestName.value.trim();
-        const count = builderGuestCount.value;
-        const selectedEvents = getSelectedBuilderEvents();
+        const countMap = getSelectedBuilderEventCounts();
+        const selectedIds = Object.keys(countMap);
+        const uniqueCounts = [...new Set(Object.values(countMap))];
 
         if (guest) params.set('guest', guest);
-        if (count) params.set('count', count);
-        if (selectedEvents.length > 0 && selectedEvents.length < ALL_EVENT_IDS.length) {
-          params.set('events', selectedEvents.join(','));
-        } else if (selectedEvents.length === ALL_EVENT_IDS.length) {
-          params.set('events', 'all');
+
+        if (uniqueCounts.length === 1) {
+          params.set('count', uniqueCounts[0]);
+          if (selectedIds.length > 0 && selectedIds.length < ALL_EVENT_IDS.length) {
+            params.set('events', selectedIds.join(','));
+          } else if (selectedIds.length === ALL_EVENT_IDS.length) {
+            params.set('events', 'all');
+          }
+        } else if (selectedIds.length > 0) {
+          params.set(
+            'events',
+            selectedIds.map((id) => `${id}:${countMap[id]}`).join(',')
+          );
         }
 
         const finalUrl = `${baseUrl}?${params.toString()}`;
         builderOutputLink.value = finalUrl;
 
         if (builderOutputWhatsApp) {
-          builderOutputWhatsApp.value = buildWhatsAppMessage(guest, count, selectedEvents, finalUrl);
+          builderOutputWhatsApp.value = buildWhatsAppMessage(guest, countMap, finalUrl);
         }
         return finalUrl;
       }
@@ -1716,7 +1812,18 @@
       });
 
       builderGuestName.addEventListener('input', buildPersonalUrl);
-      builderGuestCount.addEventListener('change', buildPersonalUrl);
+
+      // Changing the top "Default Guests" dropdown updates all per-event dropdowns
+      builderGuestCount.addEventListener('change', () => {
+        builderEventCountSelects.forEach((sel) => {
+          sel.value = builderGuestCount.value;
+        });
+        buildPersonalUrl();
+      });
+
+      builderEventCountSelects.forEach((sel) => {
+        sel.addEventListener('change', buildPersonalUrl);
+      });
 
       if (openInviteBuilderBtn) {
         openInviteBuilderBtn.addEventListener('click', openInviteBuilder);
@@ -1727,8 +1834,8 @@
       });
 
       builderCopyLinkBtn.addEventListener('click', () => {
-        const selected = getSelectedBuilderEvents();
-        if (selected.length === 0) {
+        const countMap = getSelectedBuilderEventCounts();
+        if (Object.keys(countMap).length === 0) {
           showToast('Please select at least one event.');
           return;
         }
@@ -1736,42 +1843,32 @@
       });
 
       builderCopyWhatsAppBtn.addEventListener('click', () => {
-        const selected = getSelectedBuilderEvents();
-        if (selected.length === 0) {
+        const countMap = getSelectedBuilderEventCounts();
+        if (Object.keys(countMap).length === 0) {
           showToast('Please select at least one event.');
           return;
         }
         const url = buildPersonalUrl();
-        const msg = buildWhatsAppMessage(
-          builderGuestName.value.trim(),
-          builderGuestCount.value,
-          selected,
-          url
-        );
+        const msg = buildWhatsAppMessage(builderGuestName.value.trim(), countMap, url);
         copyTextToClipboard(msg, 'Personal WhatsApp invite copied!');
       });
 
       if (builderSendWhatsAppBtn) {
         builderSendWhatsAppBtn.addEventListener('click', () => {
-          const selected = getSelectedBuilderEvents();
-          if (selected.length === 0) {
+          const countMap = getSelectedBuilderEventCounts();
+          if (Object.keys(countMap).length === 0) {
             showToast('Please select at least one event.');
             return;
           }
           const url = buildPersonalUrl();
-          const msg = buildWhatsAppMessage(
-            builderGuestName.value.trim(),
-            builderGuestCount.value,
-            selected,
-            url
-          );
+          const msg = buildWhatsAppMessage(builderGuestName.value.trim(), countMap, url);
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         });
       }
 
       builderPreviewBtn.addEventListener('click', () => {
-        const selected = getSelectedBuilderEvents();
-        if (selected.length === 0) {
+        const countMap = getSelectedBuilderEventCounts();
+        if (Object.keys(countMap).length === 0) {
           showToast('Please select at least one event.');
           return;
         }
@@ -1779,8 +1876,7 @@
         applyPersonalizedInvite(
           {
             guest: builderGuestName.value.trim(),
-            count: builderGuestCount.value,
-            events: selected,
+            eventCounts: countMap,
           },
           true
         );
@@ -1799,20 +1895,27 @@
         const isPersonalInviteLink = Boolean(guestParam || countParam || eventsParam);
 
         if (isPersonalInviteLink) {
-          let parsedEvents = [...ALL_EVENT_IDS];
+          const parsedCountMap = {};
+          const fallbackCount = countParam || '2';
           if (eventsParam && eventsParam !== 'all') {
-            parsedEvents = eventsParam
-              .split(',')
-              .map((s) => s.trim().toLowerCase())
-              .filter((id) => Boolean(EVENTS_CATALOG[id]));
+            eventsParam.split(',').forEach((entry) => {
+              const [rawId, rawCnt] = entry.split(':').map((s) => s.trim().toLowerCase());
+              if (EVENTS_CATALOG[rawId]) {
+                parsedCountMap[rawId] = rawCnt || fallbackCount;
+              }
+            });
+          } else {
+            ALL_EVENT_IDS.forEach((id) => {
+              parsedCountMap[id] = fallbackCount;
+            });
           }
 
           // Lock personal links: guests cannot edit or open the builder (even with ?host=1)
           applyPersonalizedInvite(
             {
               guest: guestParam || '',
-              count: countParam || '2',
-              events: parsedEvents,
+              count: fallbackCount,
+              eventCounts: parsedCountMap,
             },
             false
           );
@@ -1954,8 +2057,7 @@
         if (activeInviteState) {
           const msg = buildWhatsAppMessage(
             activeInviteState.guest,
-            activeInviteState.count,
-            activeInviteState.events,
+            activeInviteState.eventCounts,
             window.location.href
           );
           copyTextToClipboard(msg, 'WhatsApp invitation text copied!');
